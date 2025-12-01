@@ -9,7 +9,7 @@ import { useWeatherFacts } from "../hooks/useWeather";
 import { WiBarometer, WiCelsius, WiCloud, WiDaySunny, WiHumidity, WiRaindrops, WiStrongWind, WiThermometer } from "react-icons/wi";
 
 export default function Weather() {
-  const { data, isLoading, error, setCity } = useWeatherFacts({ city: "Cairo" });
+  const { data, isLoading, error, setCity, loadingCondition, setLoadingCondition } = useWeatherFacts({ city: "Cairo" });
   const forecastDays: ForecastDay[] = data?.forecast?.forecastday || [];
   const nextDay = forecastDays.slice(1);
   return (
@@ -18,7 +18,7 @@ export default function Weather() {
         <Search onSearch={setCity} />
       </div>
 
-      {isLoading && (
+      {(isLoading || !loadingCondition) && (
         <div className="flex justify-center items-center">
           <Loading />
         </div>
@@ -56,7 +56,7 @@ export default function Weather() {
                   </p>
                 </div>
                 <div>
-                  <Image src={wheaterImage(data.current.condition.text)} alt={data.current.condition.text} width={140} height={140} unoptimized priority />
+                  <Image src={wheaterImage(data.current.condition.text)} alt={data.current.condition.text} width={140} height={140} onLoad={() => setLoadingCondition(true)} unoptimized priority />
                 </div>
               </div>
             </div>
@@ -82,7 +82,7 @@ export default function Weather() {
                         </p>
                       </div>
                       <div>
-                        <Image src={wheaterImage(day.day.condition.text)} alt={day.day.condition.text} width={120} height={120} unoptimized priority  />
+                        <Image src={wheaterImage(day.day.condition.text)} alt={day.day.condition.text} width={120} height={120} onLoad={() => setLoadingCondition(true)} unoptimized priority />
                       </div>
                     </div>
                   </div>

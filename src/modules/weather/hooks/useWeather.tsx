@@ -14,10 +14,13 @@ export const useWeather = (location: string) => {
 export function useWeatherFacts({ city: defaultCity = "Cairo" }: { city?: string }) {
   const [city, setCity] = useState(defaultCity);
   const { data, isLoading, error } = useWeather(city);
+  const [loadingCondition, setLoadingCondition] = useState(false);
   return {
     data,
     isLoading,
     error,
     setCity,
+    loadingCondition,
+    setLoadingCondition,
   };
 }
